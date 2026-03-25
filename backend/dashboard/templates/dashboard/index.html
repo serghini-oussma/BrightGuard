@@ -1,0 +1,89 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Upload - BrightGuard{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <div class="upload-content">
+        <!-- Titre -->
+        <h1 class="upload-title">Analysez l'État de Votre Panneau Solaire</h1>
+        <p class="upload-subtitle">Téléchargez une photo pour détecter et analyser l'état de votre panneau</p>
+
+        <!-- Zone de drag & drop + Input file -->
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </div>
+            <h2 class="upload-zone-title">Glissez votre photo ici</h2>
+            <p class="upload-zone-subtitle">ou</p>
+            <button type="button" class="btn-upload" id="uploadButton">Choisir une photo</button>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            <p class="upload-zone-info">PNG, JPG, JPEG - Max 10MB</p>
+        </div>
+
+        <!-- Preview de l'image -->
+        <div id="previewContainer" class="preview-container" style="display: none;">
+            <div class="preview-content">
+                <img id="previewImage" src="" alt="Aperçu" class="preview-image">
+                <div class="preview-info">
+                    <p id="previewFileName" class="preview-filename"></p>
+                    <p id="previewFileSize" class="preview-filesize"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages d'erreur -->
+        <div id="errorContainer" class="error-container" style="display: none;">
+            <div class="error-message">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="errorText"></span>
+            </div>
+        </div>
+
+        <!-- Bouton Analyser -->
+        <button type="button" id="analyzeButton" class="btn-analyze" style="display: none;">
+            <span id="analyzeButtonText">Analyser</span>
+            <div id="analyzeLoader" class="loader" style="display: none;"></div>
+        </button>
+
+        <!-- Loader caché -->
+        <div id="loaderContainer" class="loader-container" style="display: none;">
+            <div class="loader-spinner"></div>
+            <p>Analyse en cours...</p>
+            <p class="loader-subtitle">Détection du panneau et classification...</p>
+        </div>
+
+        <!-- Lien vers l'historique -->
+        <a href="{% url 'dashboard:history' %}" class="dashboard-history-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Consulter l'historique des analyses
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/results.js' %}?v=2"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setupUploadPage();
+    });
+</script>
+{% endblock %}

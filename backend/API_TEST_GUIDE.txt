@@ -1,0 +1,144 @@
+"""
+GUIDE DE TEST DES ENDPOINTS BrightGuard
+"""
+
+# ====================================
+# URLs disponibles
+# ====================================
+
+1. FRONTEND
+   - GET  /                      → Page d'upload
+   - GET  /results/              → Page de résultats
+
+2. API ENDPOINTS
+   - POST /api/predict/          → Analyser une image
+   - POST /api/export/           → Exporter en PDF
+
+3. ADMIN (optionnel)
+   - GET  /admin/                → Django Admin (avec user)
+
+# ====================================
+# Test avec cURL
+# ====================================
+
+## 1. Analyser une image
+curl -X POST http://localhost:8000/api/predict/ \
+  -F "photo=@panel_image.jpg"
+
+## 2. Exporter en PDF
+curl -X POST http://localhost:8000/api/export/ \
+  -H "Content-Type: application/json" \
+  -d '{"firebase_id": "abc123xyz"}'
+
+# ====================================
+# Test avec Python
+# ====================================
+
+import requests
+
+# Analyser
+with open('panel.jpg', 'rb') as f:
+    files = {'photo': f}
+    response = requests.post(
+        'http://localhost:8000/api/predict/',
+        files=files
+    )
+    print(response.json())
+
+# Exporter
+response = requests.post(
+    'http://localhost:8000/api/export/',
+    json={'firebase_id': 'abc123xyz'},
+    headers={'Content-Type': 'application/json'}
+)
+
+# ====================================
+# Test avec JavaScript (Fetch)
+# ====================================
+
+// Analyser
+const formData = new FormData();
+formData.append('photo', fileInput.files[0]);
+
+fetch('/api/predict/', {
+  method: 'POST',
+  body: formData,
+  headers: {
+    'X-CSRFToken': getCsrfToken()
+  }
+})
+.then(r => r.json())
+.then(data => console.log(data));
+
+// Exporter
+fetch('/api/export/', {
+  method: 'POST',
+  body: JSON.stringify({ firebase_id: 'abc123xyz' }),
+  headers: {
+    'Content-Type': 'application/json',
+    'X-CSRFToken': getCsrfToken()
+  }
+})
+.then(r => r.blob())
+.then(blob => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'rapport.pdf';
+  a.click();
+});
+
+# ====================================
+# Response Examples
+# ====================================
+
+## Succès (Panneau détecté)
+{
+  "success": true,
+  "etat": "dusty",
+  "confiance": 92.5,
+  "cout_reparation": 50,
+  "perte_energie": 15,
+  "urgence": "moyenne",
+  "conseil": "Nettoyer le panneau avec un chiffon doux",
+  "firebase_id": "abc123xyz",
+  "photo_path": "/media/uploads/photo_abc123.jpg"
+}
+
+## Erreur (Aucun panneau)
+{
+  "success": false,
+  "error": "Aucun panneau solaire détecté dans cette image"
+}
+
+## Erreur (Fichier invalide)
+{
+  "success": false,
+  "error": "Image invalide",
+  "details": {
+    "photo": ["La taille de l'image ne doit pas dépasser 10MB"]
+  }
+}
+
+# ====================================
+# Notes de test
+# ====================================
+
+1. MODÈLES ML
+   - Vérifier que YOLO/yolo_panneau.pt existe
+   - Vérifier que CNN/cnn_state.h5 existe
+   - Premier appel sera plus lent (chargement des modèles)
+
+2. FIREBASE (optionnel)
+   - Si firebase/serviceAccountKey.json ne existe pas, l'app fonctionne quand même
+   - Les résultats ne seront pas persistés à Firebase
+   - Les exports PDF ne fonctionne que si Firebase est actif
+
+3. PHOTOS
+   - Max 10MB
+   - Formats supportés: PNG, JPG, JPEG
+   - Stockées dans: backend/media/uploads/
+
+4. SESSION STORAGE
+   - Les résultats sont passés via sessionStorage
+   - Se perdent au refresh ou fermeture du navigateur

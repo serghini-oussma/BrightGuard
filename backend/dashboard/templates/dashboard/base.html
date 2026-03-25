@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BrightGuard - Analyse Panneaux Solaires{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=13">
+    <script>
+        // Applique le thème AVANT le rendu pour éviter le flash
+        (function() {
+            if (localStorage.getItem('bg-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+<body {% block body_class %}{% endblock %}>
+    <!-- Navbar Aero Glass -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Logo texte stylisé -->
+            <a href="/" class="navbar-brand">
+                <span class="navbar-wordmark">
+                    <span class="wordmark-bright">Bright</span><span class="wordmark-guard">Guard</span>
+                </span>
+            </a>
+            <!-- Droite : Historique + slot additionnel -->
+            <div class="navbar-nav">
+                <a href="{% url 'dashboard:history' %}" class="btn-historique {% block nav_history %}{% endblock %}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Historique
+                </a>
+                
+                {% if user.is_authenticated %}
+                    <!-- User is logged in: show Mon compte -->
+                    <a href="{% url 'dashboard:account' %}" class="btn-historique">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Mon compte
+                    </a>
+                {% else %}
+                    <!-- User is not logged in: show Login & Signup -->
+                    <a href="{% url 'dashboard:login' %}" class="btn-historique">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                        </svg>
+                        Connexion
+                    </a>
+                    <a href="{% url 'dashboard:signup' %}" class="btn-historique" style="border: 1.5px solid rgba(19,86,160,0.35); background: rgba(19,86,160,0.08);">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                            <line x1="12" y1="12" x2="12" y2="18"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                        Inscription
+                    </a>
+                {% endif %}
+                
+                {% block navbar_right %}{% endblock %}
+                <!-- Toggle Dark / Light -->
+                <button class="btn-theme-toggle" id="themeToggle" title="Changer le thème" aria-label="Changer le thème">
+                    <!-- Moon (light mode) -->
+                    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- Sun (dark mode) -->
+                    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Scripts -->
+    <script src="{% static 'js/main.js' %}?v=3"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

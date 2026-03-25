@@ -1,0 +1,121 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Historique - BrightGuard{% endblock %}
+
+{% block nav_history %}active{% endblock %}
+
+{% block content %}
+<div class="history-container">
+
+    <!-- En-tête -->
+    <div class="history-header">
+        <div class="history-header-left">
+            <h1 class="history-title">Historique des Analyses</h1>
+            <p class="history-subtitle">
+                {% if analyses %}
+                    {{ analyses|length }} analyse{{ analyses|length|pluralize }} enregistrée{{ analyses|length|pluralize }}
+                {% else %}
+                    Aucune analyse pour le moment
+                {% endif %}
+            </p>
+        </div>
+        <a href="/" class="btn-new-analysis-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            Nouvelle analyse
+        </a>
+    </div>
+
+    {% if analyses %}
+    <!-- Grille des analyses -->
+    <div class="history-grid">
+        {% for analyse in analyses %}
+        <div class="history-card">
+
+            <!-- Miniature -->
+            <div class="history-thumb">
+                {% if analyse.photo_path %}
+                <img src="/media/{{ analyse.photo_path }}" alt="Panneau" class="history-img" loading="lazy">
+                {% else %}
+                <div class="history-img-placeholder">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="13" rx="2"/>
+                        <path d="M8 21l2-5M16 21l-2-5M6 21h12"/>
+                    </svg>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Infos -->
+            <div class="history-info">
+                <!-- État -->
+                <span class="history-badge badge-{{ analyse.etat|lower }}">
+                    {% if analyse.etat == "clean" %}✓ Propre
+                    {% elif analyse.etat == "dusty" %}💨 Poussiéreux
+                    {% elif analyse.etat == "bird_drop" %}🐦 Fiente
+                    {% elif analyse.etat == "snow_covered" %}❄ Neige
+                    {% elif analyse.etat == "electrical_damage" %}⚡ Dam. Électrique
+                    {% elif analyse.etat == "physical_damage" %}🔨 Dam. Physique
+                    {% else %}{{ analyse.etat }}
+                    {% endif %}
+                </span>
+
+                <!-- Date -->
+                <div class="history-date">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    {{ analyse.date|slice:":10" }}&nbsp;&nbsp;{{ analyse.date|slice:"11:16" }}
+                </div>
+            </div>
+
+            <!-- Confiance + Urgence -->
+            <div class="history-meta">
+                <div class="history-meta-item">
+                    <span class="meta-label">Confiance</span>
+                    <span class="meta-value">
+                        {% if analyse.confiance %}{{ analyse.confiance|floatformat:0 }}%{% else %}—{% endif %}
+                    </span>
+                </div>
+                <div class="history-meta-item">
+                    <span class="meta-label">Urgence</span>
+                    <span class="meta-value urgence-{{ analyse.urgence|lower }}">{{ analyse.urgence }}</span>
+                </div>
+            </div>
+
+            <!-- Bouton voir détails -->
+            <div class="history-actions">
+                <a href="/results/?id={{ analyse.id }}" class="btn-details">
+                    Voir détails
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- État vide -->
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        </div>
+        <h2 class="empty-title">Aucune analyse enregistrée</h2>
+        <p class="empty-subtitle">Commencez par analyser un panneau solaire</p>
+        <a href="/" class="btn-analyze-empty">Analyser un panneau</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

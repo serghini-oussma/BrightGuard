@@ -1,0 +1,200 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Inscription - BrightGuard{% endblock %}
+
+{% block body_class %}class="auth-page auth-signup"{% endblock %}
+
+{% block content %}
+    <div class="auth-page-wrapper auth-modern">
+        <div class="auth-form-container auth-glass">
+            <!-- Header -->
+            <div class="auth-header auth-header-modern">
+                <div class="auth-icon-header">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                        <line x1="12" y1="12" x2="12" y2="18"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <h1>Créer un compte</h1>
+                <p>Rejoignez BrightGuard</p>
+            </div>
+
+        <!-- Error Messages -->
+        {% if errors %}
+        <div class="auth-error-box auth-error-modern">
+            {% for key, message in errors.items %}
+            <div class="error-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Signup Form -->
+        <form method="POST" class="auth-form auth-form-modern signup-form-grid">
+            {% csrf_token %}
+
+            <!-- LEFT COLUMN (3 fields) -->
+            <div class="form-column">
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email" class="form-label form-label-modern">Email</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input form-input-modern"
+                            placeholder="votre@email.com"
+                            value="{{ email }}"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="2,6 12,13 22,6"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- First Name Field -->
+                <div class="form-group">
+                    <label for="first_name" class="form-label form-label-modern">Prénom</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="first_name" 
+                            name="first_name" 
+                            class="form-input form-input-modern"
+                            placeholder="Jean"
+                            value="{{ first_name }}"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Last Name Field -->
+                <div class="form-group">
+                    <label for="last_name" class="form-label form-label-modern">Nom</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="last_name" 
+                            name="last_name" 
+                            class="form-input form-input-modern"
+                            placeholder="Dupont"
+                            value="{{ last_name }}"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (3 fields) -->
+            <div class="form-column">
+                <!-- Address Field -->
+                <div class="form-group">
+                    <label for="address" class="form-label form-label-modern">Adresse</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            class="form-input form-input-modern"
+                            placeholder="123 Rue de la Paix"
+                            value="{{ address }}"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password" class="form-label form-label-modern">Mot de passe</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input form-input-modern"
+                            placeholder="••••••••"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label for="password_confirm" class="form-label form-label-modern">Confirmer mot de passe</label>
+                    <div class="form-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password_confirm" 
+                            name="password_confirm" 
+                            class="form-input form-input-modern"
+                            placeholder="••••••••"
+                            required
+                        >
+                        <div class="form-icon form-icon-modern">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button (full width) -->
+            <button type="submit" class="btn-auth-submit btn-auth-modern" style="grid-column: 1 / -1;">
+                S'inscrire
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="13 17 20 10 13 3"></polyline>
+                    <polyline points="20 10 4 10"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider auth-divider-modern">
+            <span>ou</span>
+        </div>
+
+        <!-- Login Link -->
+        <div class="auth-footer auth-footer-modern">
+            <p>Vous avez un compte? <a href="{% url 'dashboard:login' %}" class="auth-link auth-link-modern">Se connecter</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
